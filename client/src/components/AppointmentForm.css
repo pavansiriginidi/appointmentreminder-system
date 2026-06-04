@@ -1,0 +1,125 @@
+/**
+ * Appointment Form Styles
+ */
+
+.form-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 16px 80px;
+  background: linear-gradient(180deg, #eef7f3 0%, #ffffff 45%);
+  min-height: calc(100vh - 70px);
+}
+
+.form-card {
+  width: 100%;
+  max-width: 560px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+  border-radius: 28px;
+  box-shadow: 0 18px 55px rgba(23, 43, 77, 0.08);
+  border: 1px solid rgba(37, 211, 102, 0.18);
+  padding: 36px;
+}
+
+.form-title {
+  font-size: 32px;
+  color: #16343f;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.form-subtitle {
+  font-size: 15px;
+  color: #556b7c;
+  text-align: center;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.form-submit {
+  width: 100%;
+  justify-content: center;
+  font-size: 16px;
+  padding: 14px;
+  margin-top: 8px;
+}
+
+.suggestions-box {
+  margin-top: 24px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid rgba(37, 211, 102, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.suggestions-box h4 {
+  margin-bottom: 12px;
+  color: #16343f;
+}
+
+.suggestions-box p {
+  color: #4f616f;
+  margin-bottom: 10px;
+}
+
+.suggestions-box ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.suggestions-box li {
+  margin-bottom: 8px;
+  color: #2f4552;
+  padding: 10px 14px;
+  background: #f4fbf8;
+  border-radius: 12px;
+  border: 1px solid rgba(37, 211, 102, 0.12);
+}
+
+.form-info {
+  margin-top: 28px;
+  padding: 18px 20px;
+  background-color: #f0fbf7;
+  border-left: 5px solid #25d366;
+  border-radius: 18px;
+  font-size: 14px;
+  color: #1b3d33;
+}
+
+.form-info p {
+  margin: 10px 0;
+  line-height: 1.75;
+}
+
+.form-info strong {
+  color: #128c7e;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-container {
+    padding: 24px 12px 60px;
+    min-height: auto;
+  }
+
+  .form-card {
+    max-width: 100%;
+    padding: 28px;
+  }
+
+  .form-title {
+    font-size: 26px;
+  }
+
+  .form-subtitle {
+    font-size: 14px;
+  }
+
+  .form-info {
+    font-size: 13px;
+    padding: 16px;
+  }
+}

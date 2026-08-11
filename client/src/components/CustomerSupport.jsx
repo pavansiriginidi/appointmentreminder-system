@@ -72,7 +72,6 @@ export default function CustomerSupport() {
       resetForm();
     } catch (error) {
       toast.error("Failed to send message. Please try again.");
-      console.error("Web3Forms error:", error);
     } finally {
       setLoading(false);
     }
@@ -82,7 +81,7 @@ export default function CustomerSupport() {
     <div className="max-w-3xl rounded-2xl border bg-white p-6 shadow-sm dark:bg-[#151617] dark:border-[#252627]">
       <h2 className="text-lg font-semibold">Customer Support</h2>
       <p className="mt-2 text-sm text-[#6B7280]">
-        We're here to help — send a message and we'll get back to you as soon as possible.
+        We&apos;re here to help — send a message and we&apos;ll get back to you as soon as possible.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 grid gap-4">

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
-import { Calendar, Clock, Phone, User, AlertCircle, RefreshCw } from 'lucide-react';
+import { Calendar, Clock, User, AlertCircle, RefreshCw } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 /**

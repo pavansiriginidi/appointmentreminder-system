@@ -59,11 +59,34 @@ describe('Appointments API', function () {
   });
 
   it('creates, retrieves, and cancels an appointment', async () => {
-    const appointmentTime = new Date();
-    appointmentTime.setMinutes(0, 0, 0);
-    appointmentTime.setHours(appointmentTime.getHours() + 26);
+    const getNextBusinessHour = () => {
+      const appointmentTime = new Date();
+      appointmentTime.setMinutes(0, 0, 0, 0);
 
-    // Create
+      if (appointmentTime.getHours() >= 18) {
+        appointmentTime.setDate(appointmentTime.getDate() + 1);
+        appointmentTime.setHours(9);
+      } else if (appointmentTime.getHours() < 9) {
+        appointmentTime.setHours(9);
+      } else {
+        appointmentTime.setHours(appointmentTime.getHours() + 1);
+      }
+
+      if (appointmentTime <= new Date()) {
+        appointmentTime.setHours(appointmentTime.getHours() + 1);
+      }
+
+      if (appointmentTime.getHours() > 18) {
+        appointmentTime.setDate(appointmentTime.getDate() + 1);
+        appointmentTime.setHours(9);
+      }
+
+      return appointmentTime;
+    };
+
+    const appointmentTime = getNextBusinessHour();
+
+    // Create appointment (public endpoint)
     const createRes = await axios.post('http://localhost:5003/api/appointments', {
       name: 'Integration Test User',
       phone: '7207807989',
@@ -76,13 +99,23 @@ describe('Appointments API', function () {
     const id = createRes.data.data.id;
     expect(id).to.be.a('string');
 
-    // Retrieve
-    const getRes = await axios.get(`http://localhost:5003/api/appointments/${id}`);
+    // Authenticate as admin for protected appointment routes
+    const authRes = await axios.post('http://localhost:5003/api/auth/login', {
+      email: 'admin@example.com',
+      password: 'secure_password',
+    });
+    expect(authRes.status).to.equal(200);
+    expect(authRes.data).to.have.property('token');
+    const token = authRes.data.token;
+    const authHeaders = { Authorization: `Bearer ${token}` };
+
+    // Retrieve appointment by ID (admin-only route)
+    const getRes = await axios.get(`http://localhost:5003/api/appointments/${id}`, { headers: authHeaders });
     expect(getRes.status).to.equal(200);
     expect(getRes.data.data).to.have.property('id', id);
 
-    // Cancel
-    const delRes = await axios.delete(`http://localhost:5003/api/appointments/${id}`);
+    // Cancel appointment (admin-only route)
+    const delRes = await axios.delete(`http://localhost:5003/api/appointments/${id}`, { headers: authHeaders });
     expect(delRes.status).to.equal(200);
     expect(delRes.data).to.have.property('success', true);
   });

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "react-hot-toast";
-import { CalendarDays, CheckCircle2, Clock3, Loader2, Mail, UserPlus } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3, Loader2, UserPlus } from "lucide-react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 

@@ -115,7 +115,7 @@ function AppointmentForm() {
         appointmentTime: new Date(formData.appointmentTime).toISOString(),
         notes: formData.notes,
       };
-      const response = await axios.post(`${API_URL}/appointments`, payload);
+      await axios.post(`${API_URL}/appointments`, payload);
 
       setMessage({
         type: 'success',
@@ -154,7 +154,7 @@ function AppointmentForm() {
     <div className="form-container">
       <div className="form-card card">
         <h2 className="form-title">📅 Book Your Appointment</h2>
-        <p className="form-subtitle">Fill in your details to schedule an appointment. You'll receive a confirmation message.</p>
+        <p className="form-subtitle">Fill in your details to schedule an appointment. You&apos;ll receive a confirmation message.</p>
 
         {message && (
           <div className={`alert alert-${message.type}`}>
@@ -246,7 +246,7 @@ function AppointmentForm() {
 
         <div className="form-info">
           <p>💬 <strong>WhatsApp Integration:</strong> Confirmation and reminder messages will be sent to your phone via WhatsApp.</p>
-          <p>⏰ <strong>Reminders:</strong> You'll receive a reminder 1 hour before your appointment.</p>
+          <p>⏰ <strong>Reminders:</strong> You&apos;ll receive a reminder 1 hour before your appointment.</p>
         </div>
       </div>
     </div>

@@ -1,26 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-
-const statusColors = {
-  confirmed: "#10A37F",
-  pending: "#F59E0B",
-  cancelled: "#EF4444",
-  completed: "#0E906F",
-  rescheduled: "#3B82F6",
-};
 
 const statusStyles = {
   confirmed: "bg-[#ECFDF5] text-[#0E906F]",
@@ -56,40 +36,16 @@ const formatTime = (dateString) => {
   }
 };
 
-const getHistogram = (appointments) => {
-  const nextDays = Array.from({ length: 7 }, (_, index) => {
-    const date = new Date();
-    date.setDate(date.getDate() + index);
-    const key = date.toISOString().slice(0, 10);
-    return { label: date.toLocaleDateString("en-US", { weekday: "short" }), date: key, count: 0 };
-  });
-
-  appointments.forEach((appointment) => {
-    const key = appointment.appointmentTime?.slice(0, 10);
-    const bucket = nextDays.find((day) => day.date === key);
-    if (bucket) bucket.count += 1;
-  });
-
-  return nextDays.map(({ label, count }) => ({ label, count }));
-};
-
-const getStatusDistribution = (appointments) => {
-  const counts = { confirmed: 0, pending: 0, cancelled: 0, completed: 0, rescheduled: 0 };
-  appointments.forEach((appointment) => {
-    counts[appointment.status] = (counts[appointment.status] || 0) + 1;
-  });
-  return Object.entries(counts).map(([name, value]) => ({ name, value }));
-};
+// Helper functions for future analytics can be restored as needed.
 
 function Dashboard() {
   const { getAuthToken, isAdmin } = useAuth();
   const [appointments, setAppointments] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery] = useState("");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [sortBy, setSortBy] = useState("appointmentTime");
   const [order, setOrder] = useState("desc");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter] = useState("all");
   const [deletingId, setDeletingId] = useState(null);
 
   const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5001/api";
@@ -103,7 +59,6 @@ function Dashboard() {
   const fetchAppointments = async () => {
     try {
       setLoading(true);
-      setError(null);
       const token = getAuthToken();
       const response = await axios.get(`${API_URL}/appointments`, {
         params: { sortBy, order },
@@ -113,8 +68,7 @@ function Dashboard() {
       });
       setAppointments(response.data.data || []);
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to fetch appointments");
-      console.error(err);
+      alert(err.response?.data?.message || "Failed to fetch appointments");
     } finally {
       setLoading(false);
     }
@@ -265,16 +219,7 @@ function Dashboard() {
     }
   };
 
-  const stats = {
-    total: appointments.length,
-    today: appointments.filter((apt) => apt.appointmentTime?.slice(0, 10) === new Date().toISOString().slice(0, 10)).length,
-    upcoming: appointments.filter((apt) => new Date(apt.appointmentTime) > new Date()).length,
-    completed: appointments.filter((apt) => apt.status === "completed").length,
-    cancelled: appointments.filter((apt) => apt.status === "cancelled").length,
-  };
-
-  const histogramData = useMemo(() => getHistogram(appointments), [appointments]);
-  const statusData = useMemo(() => getStatusDistribution(appointments), [appointments]);
+  
 
   const columns = isAdmin()
     ? [

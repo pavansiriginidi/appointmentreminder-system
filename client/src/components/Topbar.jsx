@@ -15,7 +15,7 @@ const themeKey = "saas-schedule-theme";
 export default function Topbar() {
   const [darkMode, setDarkMode] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { user, isAdmin, logout, isLoggedIn } = useAuth();
+  const { isAdmin, logout, isLoggedIn } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
